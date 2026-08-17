@@ -60,8 +60,22 @@ fun main() {
 
     println("\n=========== Tipos Numérico ===========")
     val int: Int = 2147483647 // Intervalo de -2147483648 até 2147483647
-    println(int)
+    println("INT: $int")
 
     val long: Long = 7000000000L // Armazena um valor de 64 bits, é obrigatório adicionar um "L" quando o valor ultrapassa o limite do INT
-    println(long)
+    println("LONG: $long")
+
+    val longFormatado = 7_000_000_000L // Uso de "_" para separar centenas e melhorar a leitura
+
+    val float: Float = 73.505050F // Armazena um valor decimal de até 32 bits, é obrigatório adicionar um "F" ao final
+    println("FLOAT: $float")
+
+    val double: Double = 1.01010101010101 // Armazena um valor decimal de até 64 bits
+    println("DOUBLE: $double")
+
+    // O Kotlin não faz conversão automática entre tipos númericos
+    val x: Int = 10
+    val y: Double = x.toDouble() // Obrigatório
+    // val z: Double = x // Não funciona
+    println("Exemplo de conversão (toDouble): $x, $y")
 }
