@@ -78,4 +78,197 @@ fun main() {
     val y: Double = x.toDouble() // Obrigatório
     // val z: Double = x // Não funciona
     println("Exemplo de conversão (toDouble): $x, $y")
+
+    /***************************
+        * Data: 20/08/2026
+    ****************************/
+
+    println("\n===== Conversão de Tipo mais Forte =====")
+    val xxx: Int = 10
+    val yyy: Double = 2.5
+    val resultadoZ = xxx * yyy
+    println(resultadoZ)
+
+    println("\n===== Operadores Aritméticos =====")
+    val a = 10
+    val b = 3
+
+    println(a + b) // 13
+    println(a - b) // 7
+    println(a * b) // 30
+    println(a / b) // 3
+    println(a % b) // 1 (resto da divisão)
+
+    println("\n===== Operadores de Comparação =====")
+    val aa = 5
+    val bb = 10
+
+    println(aa == bb) // false
+    println(aa != bb) // true
+    println(aa > bb) // false
+    println(aa < bb) // true
+    println(aa >= bb) // false
+    println(aa <= bb) // true
+
+    println("\nOperadores de Atribuição")
+    var xxxx = 10
+    xxxx += 5
+    xxxx -= 5
+    xxxx *= 5
+    xxxx /= 5
+    xxxx %= 5
+    println(xxxx)
+
+    println("\nOperadores Lógicos")
+    val idade2 = 20
+    val habilitacao = true
+
+    println(idade2 >= 18 && habilitacao)
+    println(idade2 >= 18 || habilitacao)
+    println(!habilitacao)
+
+    println("\nFunções")
+    //Estrutura Básica
+    fun nomeDaFuncao() {
+        println("Função de teste")
+    }
+    nomeDaFuncao()
+
+    println("\nFunção com Parâmetro")
+    fun mandaSalve(nome: String) {
+        println("Salve $nome!")
+    }
+    mandaSalve("Kayque")
+
+    println("\nFunção com Parâmetro de valor padrão")
+    fun mandaSalve2(nome: String = "Kayque") {
+        println("Salve $nome!")
+    }
+    mandaSalve2()
+
+    fun mensagemParabens(nome: String, idade: Int) {
+        println("Parabéns $nome, pelos $idade anos de vida!")
+    }
+    mensagemParabens("Kayque", 18)
+
+    println("\nFunções com retorno")
+    fun soma(a: Int, b: Int): Int { // Se a função tem um retorno, é obrigatório declarar o tipo do retorno
+        return a + b
+    }
+    val result = soma(10, 3)
+    println(result)
+
+    fun somaDiferente(a: Int, b: Int) = a + b
+    val resultDiferente = somaDiferente(10, 3)
+    println(resultDiferente)
+
+    println("\nFunção em Seta com retorno")
+    val somaSeta: (Int, Int) -> Int = { a, b -> a + b }
+    val resultSomaSeta = somaSeta(8, 4)
+    println(resultSomaSeta)
+
+    println("\nEstrutura de Decisão if/else")
+    val numero = 18
+    if (numero >= 18)
+        println("Maior de idade")
+    else
+        println("Menor de idade")
+
+    println("\nEstrutura de Decisão if/else encadeado")
+    val valor = 7
+    if (valor >= 9)
+        println("EXCELENTE")
+    else if (valor >= 6)
+        println("BOM")
+    else
+        println("REPROVADO")
+
+    println("\nIF pode ser usado como expressão que retorna valor")
+    val idadeIF = 20
+    val status = if (idadeIF >= 18)
+        "Maior de idade"
+    else
+        "Menor de idade"
+
+    println(status)
+
+    println("\nTernário")
+    val idadeTer = 20
+    println(if (idadeTer >= 18) "Maior de idade" else "Menor de idade")
+
+    println("\nEstrutra de decisão - when")
+    // Exemplo 1
+    val dia = 3
+    when (dia) {
+        1 -> println("Domingo")
+        2 -> println("Segunda")
+        3 -> println("Terça")
+        else -> println("Dia inválido")
+    }
+
+    // Exemplo 2
+    val nota = 9
+    when (nota) {
+        9, 10 -> println("Excelente")
+        7, 8 -> println("Bom")
+        6 -> println("Regular")
+        else -> println("Reprovado")
+    }
+
+    //Exemplo 3
+    val dia2 = 4
+    val nomeDia = when (dia2) {
+        1 -> "Domingo"
+        2 -> "Segunda"
+        3 -> "Terça"
+        4 -> "Quarta"
+        else -> "Outro dia"
+    }
+    println(nomeDia)
+
+    // Exemplo 4
+    val nota2 = 4
+    when {
+        nota2 >= 9 -> println("Excelente")
+        nota2 >= 6 -> println("Regular")
+        else -> println("Reprovado")
+    }
+
+    /*********************************************************************************
+     * NULL SAFETY - Em Java há um problema quando uma variável possui um valor nulo,
+     * e tentamos utilizá-la, um erro conhecido por null pointer exception
+     *********************************************************************************/
+
+    println("\nNull Safety")
+    //Exemplo 1
+    var nomeNull: String? = "Kayque"
+    nomeNull = null
+
+    if (nomeNull != null)
+        println(nomeNull.length)
+
+    //Exemplo 2
+    var nomeNull2: String? = null
+    println(nomeNull2?.length)
+
+    println("\nArray")
+    // Exemplo 1
+    var numeros = arrayOf(1, 2, 2)
+    println(numeros[0]) // 1
+
+    numeros[1] = 50
+    println(numeros[1]) // 50
+
+    // Exemplo 2
+    var numeros2 = arrayOf(1, 2, 2)
+
+    numeros2[2] = "Kayque" // Não funciona (type mismatch)
+    println(numeros2[3]) // Não funciona (index out of bounds)
+
+    // Exemplo 3
+    var frutas = listOf("Banana", "Maçã", "Laranja")
+
+    println(frutas[0])
+    // frutas.add("Limão") // Não existe
+    // frutas.remove(2) // Não existe
 }
