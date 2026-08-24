@@ -262,13 +262,115 @@ fun main() {
     // Exemplo 2
     var numeros2 = arrayOf(1, 2, 2)
 
-    numeros2[2] = "Kayque" // Não funciona (type mismatch)
-    println(numeros2[3]) // Não funciona (index out of bounds)
+    //numeros2[2] = "Kayque" // Não funciona (type mismatch)
+    //println(numeros2[3]) // Não funciona (index out of bounds)
 
-    // Exemplo 3
+    println("\nList")
     var frutas = listOf("Banana", "Maçã", "Laranja")
 
     println(frutas[0])
     // frutas.add("Limão") // Não existe
     // frutas.remove(2) // Não existe
+    println(frutas.size)
+    println(frutas.first())
+    println(frutas.last())
+    println(frutas.contains("Maçã"))
+
+    /***************************
+        * Data: 24/08/2026
+     ****************************/
+
+    println("\nMutableList")
+    var carros = mutableListOf("Corsa", "Celta")
+
+    println(carros.size) // 2
+    println(carros.last()) // Celta
+    println(carros.add("Fusca"))
+    println(carros.last()) // Fusca
+
+    println("\nSet")
+    // Set - Imutável
+    val cores = setOf("Azul", "Verde", "Azul")
+
+    println(cores)
+    //cores.add("Azul") // Não funciona
+    //cores.remove("Verde") // Não funciona
+
+    println("\nMutableSet")
+    val cores2 = mutableSetOf("Azul", "Verde", "Azul")
+
+    cores2.add("Amarelo")
+    cores2.add("Azul") // Ignorado
+    cores2.remove("Verde")
+    println(cores2)
+
+    println("\nMap")
+    val pessoas = mapOf(
+        "João" to 25,
+        "Maria" to 26
+    )
+
+    println(pessoas["João"]) // 25
+    println(pessoas["Pedro"]) // Null
+    //pessoas["Maria"] = 27 // Não funciona
+
+    println("\nMutableMap")
+    val produtos = mutableMapOf(
+        "PC" to "Computador",
+        "CL" to "Celular"
+    )
+
+    println(produtos["PC"]) // Computador
+    produtos["MS"] = "Mouse"
+    produtos.remove("PC")
+    println(produtos)
+
+    println("\nWhile")
+    var i = 0 // Serve como contador
+
+    while (i < 10) {
+        println(i)
+        i++ // Encrementa no contador
+    }
+
+    println("\nOperadores de Intervalo")
+    1 .. 5 // 1 a 5
+    1 until 5 // 1 a 4
+    5 downTo 1 // 5 a 1
+    1 .. 10 step 2 // 1, 3, 5, 7, 9
+
+    println("\nFOR")
+    for (i in 1 .. 5) {
+        println(i)
+    }
+
+    // Exemplo 2
+    val carrosFor = listOf("Corsa", "Celta", "Fusca")
+
+    for (carro in carrosFor) {
+        println(carro)
+    }
+
+    // Exemplo 3
+    val carrosIndice = listOf("Corsa", "Celta", "Fusca")
+
+    for (indice in carrosIndice.indices) {
+        println(indice)
+    }
+
+    val carrosWithIndex = listOf("Corsa", "Celta", "Fusca")
+
+    for ((indice, carro) in carrosWithIndex.withIndex()) {
+        println("O $carro está na posição $indice")
+    }
+
+    println("\nWhen com IN")
+    val idadeIN = 15
+
+    when (idadeIN) {
+        in 0 .. 12 -> println("Criança")
+        in 13 .. 17 -> println("Adolescente")
+        in 18 .. 59 -> println("Adulto")
+        else -> println("Idoso")
+    }
 }
