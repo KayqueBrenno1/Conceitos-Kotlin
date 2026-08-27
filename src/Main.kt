@@ -373,4 +373,48 @@ fun main() {
         in 18 .. 59 -> println("Adulto")
         else -> println("Idoso")
     }
+
+    /***************************
+     * Data: 27/08/2026
+     ****************************/
+
+    println("\nFilter")
+    val numFilter = (1 .. 10).toList()
+
+    val pares = numFilter.filter { numero -> numero % 2 == 0 }
+    println(pares)
+
+    println("\nFilter curto")
+    val numFilterCurto = (1 .. 10).toList()
+
+    val paresCurto = numFilterCurto.filter { it % 2 == 0 }
+    println(paresCurto)
+
+    println("\nMAP")
+    val numMap = (1 .. 10).toList()
+
+    val dobroMap = numMap.map { numero -> numero * 2 }
+    println(dobroMap)
+
+    println("\nMAP curto")
+    val numMapCurto = (1 .. 10).toList()
+
+    val dobroMapCurto = numMapCurto.map { it * 2 }
+    println(dobroMapCurto)
+
+    println("\nReduce")
+    val numReduce = (1 .. 10).toList()
+
+    val somaReduce = numReduce.reduce { acumulador, numero -> acumulador + numero }
+    println(somaReduce)
+
+    println("\nReduce Encadeado")
+    val numReduceEncadeado = (1 .. 10).toList()
+
+    val resultReduceEncadeado = numReduceEncadeado
+        .filter { it % 2 == 0 }
+        .map { it * 2 }
+        .reduce { acc, n -> acc + n }
+
+    println(resultReduceEncadeado)
 }
